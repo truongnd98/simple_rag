@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Base RAG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Knowledge Base</div>
+      <nav>
+        <button class="nav-btn active" data-tab="upload">Upload Document</button>
+        <button class="nav-btn" data-tab="search">Search</button>
+        <button class="nav-btn" data-tab="rag">Ask AI</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+
+      <!-- Upload -->
+      <section id="tab-upload" class="tab active">
+        <h2>Upload Document</h2>
+
+        <!-- Mode toggle -->
+        <div class="mode-toggle">
+          <button class="mode-btn active" data-mode="raw">Raw Text</button>
+          <button class="mode-btn" data-mode="file">File Upload</button>
+        </div>
+
+        <!-- Raw text form -->
+        <form id="upload-form">
+          <div class="field">
+            <label>Title</label>
+            <input type="text" id="doc-title" placeholder="Document title" required />
+          </div>
+          <div class="field">
+            <label>Content</label>
+            <textarea id="doc-content" rows="8" placeholder="Paste document content here..." required></textarea>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Department</label>
+              <input type="text" id="doc-department" placeholder="e.g. finance" />
+            </div>
+            <div class="field">
+              <label>Classification</label>
+              <select id="doc-classification">
+                <option value="internal">internal</option>
+                <option value="public">public</option>
+                <option value="confidential">confidential</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tags <span class="hint">(comma separated)</span></label>
+            <input type="text" id="doc-tags" placeholder="e.g. policy, refund" />
+          </div>
+          <button type="submit" class="btn-primary">Upload</button>
+        </form>
+
+        <!-- File upload form -->
+        <form id="file-upload-form" class="hidden">
+          <div class="field">
+            <label>File <span class="hint">(.pdf, .docx, .txt, .md, .html, .csv, .rst, .json)</span></label>
+            <input type="file" id="doc-file" accept=".pdf,.docx,.txt,.md,.html,.htm,.csv,.rst,.json" required />
+          </div>
+          <div class="field">
+            <label>Title <span class="hint">(optional — defaults to filename)</span></label>
+            <input type="text" id="file-title" placeholder="Leave blank to use filename" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Department</label>
+              <input type="text" id="file-department" placeholder="e.g. finance" />
+            </div>
+            <div class="field">
+              <label>Classification</label>
+              <select id="file-classification">
+                <option value="internal">internal</option>
+                <option value="public">public</option>
+                <option value="confidential">confidential</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tags <span class="hint">(comma separated)</span></label>
+            <input type="text" id="file-tags" placeholder="e.g. policy, refund" />
+          </div>
+          <button type="submit" class="btn-primary">Upload</button>
+        </form>
+
+        <div id="upload-result" class="result-box hidden"></div>
+      </section>
+
+      <!-- Search -->
+      <section id="tab-search" class="tab">
+        <h2>Search</h2>
+        <form id="search-form">
+          <div class="field">
+            <label>Query</label>
+            <input type="text" id="search-query" placeholder="Search for something..." required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Department <span class="hint">(optional)</span></label>
+              <input type="text" id="search-department" placeholder="finance" />
+            </div>
+            <div class="field">
+              <label>Top K</label>
+              <input type="number" id="search-topk" value="5" min="1" max="20" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+        <div id="search-results" class="results"></div>
+      </section>
+
+      <!-- RAG -->
+      <section id="tab-rag" class="tab">
+        <h2>Ask AI</h2>
+        <form id="rag-form">
+          <div class="field">
+            <label>Question</label>
+            <input type="text" id="rag-query" placeholder="Ask a question..." required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Department <span class="hint">(optional)</span></label>
+              <input type="text" id="rag-department" placeholder="finance" />
+            </div>
+            <div class="field">
+              <label>Top K</label>
+              <input type="number" id="rag-topk" value="5" min="1" max="20" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+        <div id="rag-answer" class="rag-answer hidden">
+          <div class="answer-label">Answer</div>
+          <div id="rag-answer-text"></div>
+        </div>
+        <div id="rag-sources" class="results"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
